@@ -23,7 +23,7 @@
       input[type="text"], input[type="password"] { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #999; border-radius: 2px; }
       .row { margin: 10px 0; }
       .actions { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-      button { cursor: pointer; padding: 6px 12px; border: 1px solid #333; background: #eee; }
+      button, a.btn { cursor: pointer; padding: 6px 12px; border: 1px solid #333; background: #eee; text-decoration: none; color: inherit; display: inline-block; }
       button:disabled { opacity: .5; cursor: not-allowed; }
       .hint { color: #555; font-size: 14px; }
       pre { background: #f7f7f7; padding: 10px; overflow: auto; border: 1px solid #ddd; }
@@ -76,6 +76,22 @@
       <br>- You sign in, then either recover (remove other sessions) or test login, and finally this page signs you out.
       <br>- If you use two‑step verification, you will be asked for your password after entering the code.
     </p>
+
+    <div id="tip-section" style="display:none">
+    <h2>Say Thanks</h2>
+    <div class="row">
+      <label>Tip amount (USD)
+        <input id="tip-amount" type="number" step="0.01" min="1" value="6.66" aria-label="Tip amount in USD">
+      </label>
+      <div class="actions" style="margin-top:8px">
+        <button type="button" data-tip="1.68" aria-label="Tip $1.68">$1.68 (e)</button>
+        <button type="button" data-tip="3.14" aria-label="Tip $3.14">$3.14 (pi)</button>
+        <button type="button" data-tip="6.66" aria-label="Tip $6.66">$6.66</button>
+        <a id="tip-link" class="btn" href="#" target="_blank" rel="noopener" aria-label="Open PayPal tip page">Tip Me</a>
+      </div>
+      <div class="hint small">Opens a secure PayPal page in a new tab.</div>
+    </div>
+    </div>
 
     <script src="prelude.js" defer></script>
     <script src="public/gramjs.bundle.js" defer></script>

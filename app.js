@@ -32,10 +32,12 @@ const el = (id) => document.getElementById(id);
 const logEl = el('log');
 const codeBlock = el('code-block');
 const passwordBlock = el('password-block');
+const tipSection = document.getElementById('tip-section');
 
 let client = null;
 let phoneCodeHash = null;
 let phoneNumber = null;
+const TIP_FLAG = 'tg_tip_ready';
 
 const log = (msg, cls) => {
   const prefix = cls === 'err' ? '[error] ' : cls === 'ok' ? '[ok] ' : '';
@@ -53,6 +55,21 @@ const resetState = async () => {
   el('code').value = '';
   el('password').value = '';
   logEl.textContent = '';
+};
+
+const setTipVisibility = (visible) => {
+  if (tipSection) tipSection.style.display = visible ? '' : 'none';
+};
+
+const markTipEligible = () => {
+  try { localStorage.setItem(TIP_FLAG, '1'); } catch {}
+  setTipVisibility(true);
+};
+
+const initTipVisibility = () => {
+  let ok = false;
+  try { ok = !!localStorage.getItem(TIP_FLAG); } catch {}
+  setTipVisibility(ok);
 };
 
 const mapError = (err) => {
@@ -170,6 +187,7 @@ el('btn-test').addEventListener('click', async () => {
     const auths = await client.invoke(new Api.account.GetAuthorizations());
     const count = Array.isArray(auths?.authorizations) ? auths.authorizations.length : 0;
     log(`Fetched ${count} session(s).`, 'ok');
+    markTipEligible();
   } catch (err) {
     log(mapError(err), 'err');
   } finally {
@@ -197,6 +215,7 @@ el('btn-recover').addEventListener('click', async () => {
         }
       }
     }
+    markTipEligible();
   } catch (err) {
     log(mapError(err), 'err');
   } finally {
@@ -215,3 +234,38 @@ try {
 el('phone').addEventListener('input', (e) => {
   try { localStorage.setItem('tg_phone', e.target.value); } catch {}
 });
+
+// Tip Me (PayPal.me) wiring
+(function setupTips() {
+  const TIP_BASE = 'https://paypal.me/lostmsu';
+  const amt = document.getElementById('tip-amount');
+  const link = document.getElementById('tip-link');
+  const buttons = document.querySelectorAll('button[data-tip]');
+
+  if (!amt || !link) return;
+
+  const fmt = (v) => {
+    const n = Math.max(0, Number(v) || 0);
+    return (Math.round(n * 100) / 100).toFixed(2);
+  };
+
+  const updateLink = () => {
+    const val = fmt(amt.value || '6.66');
+    link.href = `${TIP_BASE}/${val}`;
+    link.textContent = `Tip $${val}`;
+  };
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      amt.value = String(btn.getAttribute('data-tip') || '6.66');
+      updateLink();
+    });
+  });
+
+  amt.addEventListener('input', updateLink);
+  if (!amt.value) amt.value = '6.66';
+  updateLink();
+})();
+
+// Initialize tip visibility on load
+initTipVisibility();
