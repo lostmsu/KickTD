@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kicktd.lostinf.us/sitemap.xml
+Sitemap: https://kicktd.novas.life/sitemap.xml
