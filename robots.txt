@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kicktd.lostinf.us/sitemap.xml

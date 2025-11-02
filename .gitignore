@@ -1,0 +1,28 @@
+# Node / tooling
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
+
+# Builds and caches
+dist/
+.cache/
+.parcel-cache/
+.eslintcache
+coverage/
+
+# Env / secrets (none used, but keep tidy)
+.env
+.env.*
+
+# Keep built browser bundle tracked for easy hosting
+# public/gramjs.bundle.js is intentionally committed
+!public/

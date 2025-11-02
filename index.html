@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recover Telegram Account — End Other Sessions</title>
+    <meta name="description" content="Recover your Telegram account in minutes. Log in, terminate all other sessions, and log out — safely, from your browser.">
+    <link rel="canonical" href="https://kicktd.lostinf.us/">
+    <meta name="robots" content="index, follow">
+    <meta name="keywords" content="recover telegram account, telegram login code, remove other sessions, kick sessions, telegram 2FA, telegram help">
+    <meta property="og:title" content="Recover Telegram Account — End Other Sessions">
+    <meta property="og:description" content="Log in, kick out other devices, and log out — all in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kicktd.lostinf.us/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Recover Telegram Account — End Other Sessions">
+    <meta name="twitter:description" content="Log in, kick out other devices, and log out — all in your browser.">
+    <style>
+      body { max-width: 650px; margin: 40px auto; padding: 0 10px; font: 16px/1.5 -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #222; background: #fff; }
+      h1, h2 { line-height: 1.2; }
+      input, button { font: inherit; }
+      label { display: block; margin-top: 12px; }
+      input[type="text"], input[type="password"] { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #999; border-radius: 2px; }
+      .row { margin: 10px 0; }
+      .actions { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+      button { cursor: pointer; padding: 6px 12px; border: 1px solid #333; background: #eee; }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      .hint { color: #555; font-size: 14px; }
+      pre { background: #f7f7f7; padding: 10px; overflow: auto; border: 1px solid #ddd; }
+      .ok { color: #0a6; }
+      .err { color: #b00; }
+      .small { font-size: 13px; color: #444; }
+    </style>
+  </head>
+  <body>
+    <h1>Recover Your Telegram Account</h1>
+    <p>
+      Locked out or worried someone else is logged in? Use this page to sign in to your Telegram account, remove all other active sessions, and sign back out — quickly and safely.
+    </p>
+    <p class="small">
+      Everything runs in your browser. No accounts or messages are stored here. Your phone number can be remembered locally on this device if you want.
+    </p>
+
+    <h2>Step 1 — Get a Login Code</h2>
+    <div class="row">
+      <label>Phone number (international format)
+        <input id="phone" type="text" placeholder="For example: +14155550123" aria-label="Phone number">
+      </label>
+      <div class="actions">
+        <button id="btn-login" aria-label="Send login code">Send Login Code</button>
+      </div>
+      <div class="hint small">After pressing the button, check Telegram for a login code (SMS, app, or call).</div>
+    </div>
+
+    <div id="code-block" class="row" style="display:none">
+      <label>Enter the code
+        <input id="code" type="text" placeholder="Type the code you received" aria-label="Login code">
+      </label>
+      <div id="password-block" style="display:none">
+        <label>Two‑step password (if enabled)
+          <input id="password" type="password" placeholder="Enter your Telegram password" aria-label="Two-step password">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="btn-recover" aria-label="Remove other sessions and log out">Recover Now</button>
+        <button id="btn-test" aria-label="Test login and log out">Test Login</button>
+        <button id="btn-cancel" aria-label="Reset the form">Start Over</button>
+      </div>
+    </div>
+
+    <h2>Progress</h2>
+    <pre id="log" aria-live="polite" aria-atomic="true" title="Progress and messages"></pre>
+
+    <p class="small">
+      What happens here:
+      <br>- You sign in, then either recover (remove other sessions) or test login, and finally this page signs you out.
+      <br>- If you use two‑step verification, you will be asked for your password after entering the code.
+    </p>
+
+    <script src="prelude.js" defer></script>
+    <script src="public/gramjs.bundle.js" defer></script>
+    <script type="module" src="app.js"></script>
+  </body>
+  </html>
